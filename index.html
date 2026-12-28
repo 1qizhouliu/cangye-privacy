@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>藏页-网页保存Markdown和Pdf 隐私政策</title>
+<style>
+  body { max-width: 820px; margin: 40px auto; padding: 0 20px; font: 15px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #1a1a1a; }
+  h1 { font-size: 24px; border-bottom: 1px solid #e5e5e5; padding-bottom: 10px; }
+  h2 { font-size: 18px; margin-top: 28px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #e5e5e5; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f7f7f7; }
+  code { background: #f2f2f2; padding: 1px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>藏页-网页保存Markdown和Pdf 隐私政策</h1>
+<p>生效日期：2026-12-28</p>
+
+<h2>1. 简介</h2>
+<p>「藏页-网页保存Markdown和Pdf」（以下简称「本扩展」）是一款本地优先的网页归档工具，用于将用户当前浏览的网页保存为 Markdown 或 PDF 文件。本扩展<strong>不设服务器、不注册账号、不收集任何个人信息、不进行任何统计或遥测</strong>，也不向第三方传输网页内容。</p>
+
+<h2>2. 数据处理方式</h2>
+<ul>
+  <li><strong>页面内容</strong>：仅在用户点击保存或启动批量收藏夹转存时，读取用户主动选择的网页内容用于生成本地文件；内容不会上传至扩展作者或任何第三方服务器。</li>
+  <li><strong>图片请求</strong>：为在 Markdown 中保存网页图片，扩展会向图片原始地址发起请求；对微信公众号图片，静态规则仅在 <code>mp.weixin.qq.com</code> / <code>weixin.qq.com</code> 发起的请求中将 Referer 设为微信域名以便正常显示，不修改、不收集其他站点请求。</li>
+  <li><strong>保存位置</strong>：本地保存写入用户自行选择的目录或浏览器默认下载目录，目录句柄仅保存在本机 IndexedDB；云端保存仅在用户主动填写 HTTPS WebDAV 地址与凭据后写入该服务，凭据仅保存在本机浏览器存储，传输强制使用 HTTPS 加密，不经由扩展作者服务器。</li>
+  <li><strong>PDF 生成</strong>：仅在用户点击保存 PDF 时，临时附着 CDP 调用 <code>Page.printToPDF</code>（或高清截图合成），完成后立即脱离；不读取密码、Cookie 或其他标签页内容。</li>
+</ul>
+
+<h2>3. 权限说明</h2>
+<table>
+<tr><th>权限</th><th>用途</th></tr>
+<tr><td>activeTab / scripting / &lt;all_urls&gt;</td><td>读取用户主动选择保存的网页内容、注入读取与打印排版脚本</td></tr>
+<tr><td>downloads</td><td>将生成的 Markdown/PDF 保存为用户本地文件</td></tr>
+<tr><td>storage</td><td>仅在本机保存界面选项、目录句柄授权状态与用户自填的 WebDAV 配置</td></tr>
+<tr><td>offscreen</td><td>在后台完成图片下载与 PDF 页面合成，避免弹窗关闭打断保存</td></tr>
+<tr><td>declarativeNetRequest</td><td>静态规则修正微信公众号图片 Referer，仅作用于微信来源请求</td></tr>
+<tr><td>bookmarks</td><td>仅在用户展开批量收藏夹并主动勾选时读取收藏夹网址</td></tr>
+<tr><td>tabs / windows</td><td>获取标签页标题与状态，批量保存时定位对应标签页</td></tr>
+<tr><td>sidePanel</td><td>提供侧边栏入口</td></tr>
+<tr><td>debugger</td><td>仅在用户保存 PDF 时临时附着当前标签页调用 <code>Page.printToPDF</code>，完成后立即脱离；不用于调试或读取凭据</td></tr>
+</table>
+
+<h2>4. 第三方服务与外链</h2>
+<p>弹窗内的打赏二维码与链接指向爱发电（<a href="https://afdian.com/a/5588a">https://afdian.com/a/5588a</a>），为<strong>自愿支持</strong>，点击后由浏览器新标签页打开，与扩展功能无关，不收集支付信息，付费不解锁任何功能。扩展运行时不加载任何远程脚本或远程代码。</p>
+
+<h2>5. 数据保留与用户控制</h2>
+<p>用户可随时在扩展弹窗中清除目录设置、修改或删除 WebDAV 配置，或在浏览器扩展管理页移除本扩展。已保存到本地或用户自有 WebDAV 的文件由用户自行管理；本扩展不保留任何副本。</p>
+
+<h2>6. 联系</h2>
+<p>如有隐私相关问题，请通过 <a href="https://afdian.com/a/5588a">爱发电主页</a> 联系作者。</p>
+</body>
+</html>
