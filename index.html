@@ -1,55 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>藏页-网页保存Markdown和Pdf 隐私政策</title>
-<style>
-  body { max-width: 820px; margin: 40px auto; padding: 0 20px; font: 15px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #1a1a1a; }
-  h1 { font-size: 24px; border-bottom: 1px solid #e5e5e5; padding-bottom: 10px; }
-  h2 { font-size: 18px; margin-top: 28px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { border: 1px solid #e5e5e5; padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #f7f7f7; }
-  code { background: #f2f2f2; padding: 1px 4px; border-radius: 3px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>藏页-网页保存Markdown和Pdf 隐私政策</title>
+  <style>body{max-width:820px;margin:40px auto;padding:0 20px;font:15px/1.8 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#202124}h1{font-size:24px}h2{font-size:18px;margin-top:28px}code{background:#f2f2f2;padding:1px 4px;border-radius:3px}li{margin:7px 0}a{color:#275eb4}</style>
 </head>
 <body>
-<h1>藏页-网页保存Markdown和Pdf 隐私政策</h1>
-<p>生效日期：2026-12-28</p>
-
-<h2>1. 简介</h2>
-<p>「藏页-网页保存Markdown和Pdf」（以下简称「本扩展」）是一款本地优先的网页归档工具，用于将用户当前浏览的网页保存为 Markdown 或 PDF 文件。本扩展<strong>不设服务器、不注册账号、不收集任何个人信息、不进行任何统计或遥测</strong>，也不向第三方传输网页内容。</p>
-
-<h2>2. 数据处理方式</h2>
-<ul>
-  <li><strong>页面内容</strong>：仅在用户点击保存或启动批量收藏夹转存时，读取用户主动选择的网页内容用于生成本地文件；内容不会上传至扩展作者或任何第三方服务器。</li>
-  <li><strong>图片请求</strong>：为在 Markdown 中保存网页图片，扩展会向图片原始地址发起请求；对微信公众号图片，静态规则仅在 <code>mp.weixin.qq.com</code> / <code>weixin.qq.com</code> 发起的请求中将 Referer 设为微信域名以便正常显示，不修改、不收集其他站点请求。</li>
-  <li><strong>保存位置</strong>：本地保存写入用户自行选择的目录或浏览器默认下载目录，目录句柄仅保存在本机 IndexedDB；云端保存仅在用户主动填写 HTTPS WebDAV 地址与凭据后写入该服务，凭据仅保存在本机浏览器存储，传输强制使用 HTTPS 加密，不经由扩展作者服务器。</li>
-  <li><strong>PDF 生成</strong>：仅在用户点击保存 PDF 时，临时附着 CDP 调用 <code>Page.printToPDF</code>（或高清截图合成），完成后立即脱离；不读取密码、Cookie 或其他标签页内容。</li>
-</ul>
-
-<h2>3. 权限说明</h2>
-<table>
-<tr><th>权限</th><th>用途</th></tr>
-<tr><td>activeTab / scripting / &lt;all_urls&gt;</td><td>读取用户主动选择保存的网页内容、注入读取与打印排版脚本</td></tr>
-<tr><td>downloads</td><td>将生成的 Markdown/PDF 保存为用户本地文件</td></tr>
-<tr><td>storage</td><td>仅在本机保存界面选项、目录句柄授权状态与用户自填的 WebDAV 配置</td></tr>
-<tr><td>offscreen</td><td>在后台完成图片下载与 PDF 页面合成，避免弹窗关闭打断保存</td></tr>
-<tr><td>declarativeNetRequest</td><td>静态规则修正微信公众号图片 Referer，仅作用于微信来源请求</td></tr>
-<tr><td>bookmarks</td><td>仅在用户展开批量收藏夹并主动勾选时读取收藏夹网址</td></tr>
-<tr><td>tabs / windows</td><td>获取标签页标题与状态，批量保存时定位对应标签页</td></tr>
-<tr><td>sidePanel</td><td>提供侧边栏入口</td></tr>
-<tr><td>debugger</td><td>仅在用户保存 PDF 时临时附着当前标签页调用 <code>Page.printToPDF</code>，完成后立即脱离；不用于调试或读取凭据</td></tr>
-</table>
-
-<h2>4. 第三方服务与外链</h2>
-<p>弹窗内的打赏二维码与链接指向爱发电（<a href="https://afdian.com/a/5588a">https://afdian.com/a/5588a</a>），为<strong>自愿支持</strong>，点击后由浏览器新标签页打开，与扩展功能无关，不收集支付信息，付费不解锁任何功能。扩展运行时不加载任何远程脚本或远程代码。</p>
-
-<h2>5. 数据保留与用户控制</h2>
-<p>用户可随时在扩展弹窗中清除目录设置、修改或删除 WebDAV 配置，或在浏览器扩展管理页移除本扩展。已保存到本地或用户自有 WebDAV 的文件由用户自行管理；本扩展不保留任何副本。</p>
-
-<h2>6. 联系</h2>
-<p>如有隐私相关问题，请通过 <a href="https://afdian.com/a/5588a">爱发电主页</a> 联系作者。</p>
+  <h1>藏页-网页保存Markdown和Pdf 隐私政策（v2.2.4）</h1>
+  <p>生效日期：2026-12-29。本政策说明「藏页-网页保存Markdown和Pdf」扩展在处理网页内容、本地文件与用户配置的云存储时的数据实践，供 Edge 加载项商店提交与扩展使用者阅读。</p>
+  <h2>1. 处理范围和目的</h2>
+  <p>用户点击保存或主动开始收藏夹批量转存时，扩展读取目标网页的标题、URL、正文、媒体与图片，生成 Markdown 或 PDF。桌面批量功能读取用户选择的收藏夹网址、打开后台标签页并记录进度。不设开发者归档服务器；随包代码中没有分析或遥测接口。网页和文件可能包含个人信息；发布者按实际运营情况如实填写商店数据披露。浏览器内部页面和部分受限协议无法保存。</p>
+  <h2>2. 保存位置、外部传输和凭据</h2>
+  <ul>
+    <li><strong>本地</strong>：写入用户选择的目录或浏览器下载目录；目录句柄保存在扩展同源 IndexedDB；本地设置、批量进度保存在 <code>chrome.storage.local</code>。</li>
+    <li><strong>云端</strong>：用户主动配置 HTTPS WebDAV 时，将归档文件（含网页内容、URL、图片等）直接发送至用户指定服务；该服务可能由第三方运营，并受其隐私政策约束。不经过扩展作者自建转发服务器。</li>
+    <li><strong>图片</strong>：勾选下载图片时会请求图片原始地址；原站可能获知请求相关信息。微信图片请求可应用限域的 Referer 规则；失败时可能走页面截图，并不保证所有图片都可下载。</li>
+    <li><strong>WebDAV 凭据</strong>：地址、账号、目录保存在本机 <code>chrome.storage.local</code>；密码仅保存在本机浏览器会话 <code>chrome.storage.session</code>，浏览器重启后需重填。旧版持久化密码首次运行时尝试迁移并从持久化存储删除。会话存储并非密码保险箱；请使用可撤销的应用专用密码。传输仅允许 HTTPS Basic 认证。</li>
+  </ul>
+  <h2>3. 权限与后台行为</h2>
+  <ul>
+    <li><code>activeTab</code>、<code>scripting</code>、<code>tabs</code>、<code>&lt;all_urls&gt;</code>：用户触发页面读取、跨站图片下载、批量所选网址和用户配置的 WebDAV 地址访问。</li>
+    <li><code>downloads</code>、<code>offscreen</code>、<code>storage</code>：本地写入、离屏 PDF 截图合成及选项存储；保存过程可能在弹窗关闭后继续。</li>
+    <li><code>bookmarks</code>：用户选择收藏夹批量项目；<code>alarms</code>：批量后台 Worker 中断后的待处理任务恢复，进行中项目会标记状态不确定而非自动重写。</li>
+    <li><code>debugger</code>：桌面 PDF 临时附着目标页面打印，失败时截图分页，结束后解绑；<code>sidePanel</code>：侧栏入口；<code>declarativeNetRequest</code>：仅对微信图片域名的相关请求改 Referer。<code>chrome.windows</code> API 用于批量窗口和截图回退，但不单独请求 <code>windows</code> 权限。</li>
+  </ul>
+  <h2>4. 用户控制和保留</h2>
+  <p>可在弹窗清除目录设置、清空 WebDAV 输入项，或从浏览器移除扩展。已保存到本地/WebDAV 的文件由用户在相应位置管理；取消、中断或部分失败时目标位置可能仍有文件，应逐一核对。浏览器和 WebDAV 服务的日志及保留期限由其运营方决定。</p>
+  <h2>5. 外部链接与远程代码</h2>
+  <p>自愿支持入口 <a href="https://afdian.com/a/5588a">爱发电</a> 会打开第三方页面，由该站处理支付信息；不付款仍可使用全部扩展功能。扩展随包运行的脚本均为本地文件，不加载远程代码，打赏不影响功能使用，也不解锁功能。</p>
+  <h2>6. 联系与隐私请求</h2>
+  <p>有关隐私、数据访问、更正或删除的请求，请通过邮箱联系发布者：<a href="mailto:yiqizhouliu2026@163.com">yiqizhouliu2026@163.com</a>。爱发电链接仅属自愿支持入口，不作为隐私投诉渠道。</p>
 </body>
 </html>
